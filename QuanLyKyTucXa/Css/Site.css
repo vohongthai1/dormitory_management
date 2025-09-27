@@ -1,0 +1,121 @@
+﻿/* === FONT & RESET === */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #0062ff;
+    --header-bg: #ffffff;
+    --body-bg: #f4f7f9;
+    --text-color: #333;
+    --text-light: #666;
+    --border-color: #e5e7eb;
+    --header-height: 70px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Public Sans', sans-serif;
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    padding-top: var(--header-height); /* Đẩy nội dung xuống dưới header */
+}
+
+.container {
+    width: 90%;
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* === HEADER & NAVIGATION === */
+.header {
+    background-color: var(--header-bg);
+    height: var(--header-height);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+    .header-logo i {
+        color: brownvar(--primary-color);
+        margin-right: 12px;
+    }
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+}
+
+.nav-item a {
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+    .nav-item a:hover {
+        color: var(--primary-color);
+        background-color: #f0f6ff;
+    }
+
+    .nav-item a.active {
+        color: var(--primary-color);
+        font-weight: 700;
+    }
+
+/* === MAIN CONTENT & FOOTER === */
+.main-content {
+    padding: 2.5rem 0;
+}
+
+.footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+}
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    text-decoration: none;
+}
+
+    .header-logo .logo-img {
+        width: 32px; /* hoặc 40px nếu bạn muốn to hơn */
+        height: 32px;
+        object-fit: contain;
+    }

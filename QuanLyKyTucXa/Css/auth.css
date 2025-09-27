@@ -1,0 +1,217 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Public Sans', sans-serif;
+    background-color: #f4f7f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* 🔹 Container chính */
+.auth-container {
+    display: flex;
+    width: 100%;
+    max-width: 950px;
+    min-height: 600px;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* 🔹 Bên trái: nền ảnh + lớp phủ mờ */
+.auth-image-side {
+    width: 45%;
+    background-image: url('../Images/login.png'); /* ✅ ảnh của bạn */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: 40px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+    .auth-image-side::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    .auth-image-side h2,
+    .auth-image-side p {
+        position: relative;
+        z-index: 1;
+    }
+
+    .auth-image-side h2 {
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .auth-image-side p {
+        font-size: 1.1rem;
+        opacity: 0.85;
+    }
+
+/* 🔹 Form bên phải */
+.auth-form-side {
+    width: 55%;
+    /*màu nèn*/
+    background: blanchedalmond;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Tabs chuyển form */
+.auth-tabs {
+    display: flex;
+    border-bottom: 2px solid #e5e7eb;
+    margin-bottom: 30px;
+}
+
+.tab-link {
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #666;
+    position: relative;
+    bottom: -2px;
+    transition: 0.25s ease-in-out;
+}
+
+    .tab-link:hover {
+        color: #0062ff;
+    }
+
+    .tab-link.active {
+        color: #0062ff;
+        border-bottom: 2px solid #0062ff;
+    }
+
+/* Ẩn/hiện panel */
+.form-panel {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+    .form-panel.active {
+        display: block;
+    }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form group */
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #333;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: 0.25s;
+}
+
+    .form-control:focus {
+        border-color: #0062ff;
+        box-shadow: 0 0 0 2px rgba(0,98,255,0.15);
+        outline: none;
+    }
+
+/* Nút submit */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #0062ff, #3b82f6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.25s ease;
+}
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(90deg, #004ed0, #2563eb);
+    }
+
+/* Thông báo */
+.auth-message {
+    margin-top: 15px;
+    font-weight: 500;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+    .auth-message.success {
+        color: green;
+    }
+
+    .auth-message.error {
+        color: red;
+    }
+
+/* 🔹 Responsive (mobile) */
+@media (max-width: 900px) {
+    .auth-container {
+        flex-direction: column;
+        max-width: 90%;
+        min-height: unset;
+    }
+
+    .auth-image-side {
+        width: 100%;
+        height: 200px;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .auth-form-side {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    .auth-image-side h2 {
+        font-size: 1.8rem;
+    }
+
+    .auth-image-side p {
+        font-size: 1rem;
+    }
+}

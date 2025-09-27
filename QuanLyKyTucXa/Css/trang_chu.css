@@ -1,0 +1,323 @@
+﻿/* === HERO BANNER === */
+.hero-banner {
+    position: relative;
+    height: 410px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    /* 🔹 Ảnh nền bạn tải lên */
+    background-image: url('../Images/banner.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+    /* 🔹 Lớp phủ mờ giúp chữ dễ đọc */
+    .hero-banner::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+        z-index: 1;
+    }
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .hero-content p {
+        font-size: 1.25rem;
+        max-width: 600px;
+        margin-top: 1rem;
+        opacity: 0.9;
+    }
+
+/* === SECTION TITLE === */
+.section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+    .section-title h2 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+        font-size: 1.1rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+/* === FILTER BAR === */
+.filter-bar {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+    .filter-group label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .filter-group .form-control {
+        padding: 0.8rem 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        min-width: 200px;
+        font-size: 1rem;
+    }
+
+    .filter-group .btn-search {
+        padding: 0.8rem 2rem;
+        background-color: #0062ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+/* === ROOM GRID === */
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.room-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease-in-out;
+}
+
+    .room-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+    }
+
+    .room-card .room-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .room-card .room-info {
+        padding: 1.5rem;
+    }
+
+    .room-card .room-name {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin: 0 0 1rem 0;
+    }
+
+    .room-card .room-details p {
+        margin: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        color: #666;
+    }
+
+    .room-card .room-details i {
+        color: #0062ff;
+        margin-right: 1rem;
+        width: 20px;
+        text-align: center;
+    }
+
+    .room-card .room-details strong {
+        color: #333;
+        font-weight: 600;
+    }
+
+.room-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+}
+
+    .room-status[data-status='Còn trống'] {
+        background-color: #10b981;
+    }
+
+    .room-status[data-status='Đầy'] {
+        background-color: #ef4444;
+    }
+
+    .room-status[data-status='Bảo trì'] {
+        background-color: #f59e0b;
+    }
+
+.no-data-panel {
+    background-color: white;
+    padding: 3rem;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+    .no-data-panel p {
+        font-size: 1.1rem;
+        color: #666;
+    }
+
+/* === SERVICES SECTION === */
+.services-section {
+    padding: 3rem 0;
+    margin-top: 3rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+}
+
+    .service-card .icon {
+        font-size: 2.5rem;
+        color: #0062ff;
+        margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+/* === CALL TO ACTION === */
+.cta-section {
+    background: linear-gradient(45deg, #0062ff, #0045b6);
+    color: white;
+    padding: 4rem 2rem;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+    .cta-section h2 {
+        font-size: 2.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+        opacity: 0.9;
+        margin-bottom: 2rem;
+    }
+
+.cta-button {
+    background-color: #ffffff;
+    color: #0062ff;
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.2s ease-in-out;
+}
+
+    .cta-button:hover {
+        background-color: #f0f6ff;
+        transform: translateY(-2px);
+    }
+
+/* 🔹 Hiệu ứng xuất hiện nhẹ khi cuộn xuống */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.room-card, .service-card, .cta-section {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* 🔹 Căn giữa chữ tiêu đề trang */
+.main-panel-header {
+    text-align: center;
+    margin: 2rem 0 1.5rem 0;
+}
+
+    .main-panel-header .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+    }
+
+/* 🔹 Nút tìm kiếm hover */
+.btn-search:hover {
+    background-color: #0045b6;
+    transform: translateY(-2px);
+    transition: all 0.2s ease-in-out;
+}
+
+/* 🔹 Hero banner responsive */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+    }
+}

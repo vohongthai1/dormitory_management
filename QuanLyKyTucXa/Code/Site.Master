@@ -1,0 +1,48 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="QuanLyKyTucXa.Code.Site" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Hệ thống Quản lý KTX</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="~/Css/Site.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="header">
+            <div class="container header-content">
+                <a href="TrangChu.aspx" class="header-logo"> <img src="~/Images/logo.png" alt="Logo KTX" class="logo-img" runat="server" /> KTX DTU</a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="TrangChu.aspx">Trang chủ</a></li>
+                        <li class="nav-item"><a href="#">Quản lý phòng</a></li>
+                        <li class="nav-item"><a href="#">Hợp đồng</a></li>
+                        
+                        <asp:Panel ID="pnlChuaDangNhap" runat="server">
+                            <li class="nav-item">
+                                <a href="DangNhapDangKy.aspx">Đăng nhập / Đăng ký</a>
+                            </li>
+                        </asp:Panel>
+                    </ul>
+                </nav>
+                 <asp:Panel ID="pnlDaDangNhap" runat="server" Visible="false" CssClass="user-info">
+                     <span style="font-weight: 600;">
+                        Xin chào, <asp:Literal ID="ltrHoTen" runat="server"></asp:Literal>
+                    </span>
+                    <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CssClass="logout-link">Đăng xuất</asp:LinkButton>
+                </asp:Panel>
+            </div>
+        </header>
+        <main class="main-content">
+            <div class="container">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+            </div>
+        </main>
+        <footer class="footer">
+            <p>&copy; <%= DateTime.Now.Year %> - Hệ thống Quản lý Ký túc xá.</p>
+        </footer>
+    </form>
+</body>
+</html>
